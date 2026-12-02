@@ -1,0 +1,16 @@
+{
+  "name": "stem-visualizer",
+  "version": "1.0.0",
+  "description": "Audio stems as live WebGPU particle fields: one layer per stem, each driven by its own frequencies.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": { "type": "git", "url": "https://github.com/Jewgah/stem-visualizer" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": { "three": "^0.187.0" },
+  "devDependencies": { "vite": "^7.3.8" }
+}

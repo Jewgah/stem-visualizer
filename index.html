@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stem Visualizer - Jordan Perez</title>
+  <meta name="description" content="Drop the stems of a song and watch each one as its own particle field, driven by its own frequencies. Mute, solo, and see the mix come apart.">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #05040b; color: #eef0ff; font: 14px/1.45 ui-sans-serif, system-ui, sans-serif; overflow: hidden; }
+    canvas { display: block; }
+    [hidden] { display: none !important; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .btn { background: #ffffff16; border: 1px solid #ffffff30; border-radius: 999px; padding: 9px 18px; }
+    .btn.primary { background: #eef0ff; color: #05040b; border-color: transparent; font-weight: 600; }
+    .btn:hover, .btn:focus-visible { outline: 2px solid #ffffff55; outline-offset: 2px; }
+    .head { position: fixed; left: 24px; top: 20px; pointer-events: none; }
+    .head h1 { margin: 0; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+    #intro { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; }
+    #intro div { max-width: 460px; background: #05040bb3; backdrop-filter: blur(6px); border: 1px solid #ffffff1f; border-radius: 18px; padding: 28px; }
+    #intro h2 { margin: 0 0 8px; font-size: 26px; }
+    #intro p { margin: 0 0 20px; opacity: .75; }
+    #intro .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    #player { position: fixed; left: 24px; right: 24px; bottom: 20px; display: grid; gap: 12px; }
+    #chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { --c: #fff; display: flex; align-items: center; gap: 8px; background: #0b0a16cc; border: 1px solid #ffffff22; border-radius: 12px; padding: 8px 12px; min-width: 150px; }
+    .chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); flex: none; }
+    .chip span { flex: 1; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
+    .chip em { width: 46px; height: 4px; background: #ffffff18; border-radius: 4px; overflow: hidden; flex: none; }
+    .chip b { display: block; height: 100%; width: 0; background: var(--c); }
+    .chip.off { opacity: .4; }
+    .chip.off span { text-decoration: line-through; }
+    .chip.solo { border-color: var(--c); }
+    .transport { display: flex; gap: 12px; align-items: center; }
+    .transport input { flex: 1; accent-color: #ff5fa2; }
+    #time { font-variant-numeric: tabular-nums; opacity: .75; min-width: 92px; text-align: right; }
+    #status { position: fixed; right: 24px; top: 20px; opacity: .7; font-size: 12px; }
+    .hint { position: fixed; right: 24px; top: 40px; opacity: .45; font-size: 12px; text-align: right; }
+    body.drag::after { content: 'Drop your stems'; position: fixed; inset: 12px; border: 2px dashed #ffffff66; border-radius: 18px; display: grid; place-items: center; font-size: 22px; background: #05040b99; }
+  </style>
+</head>
+<body>
+  <div class="head"><h1>Stem Visualizer</h1></div>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div id="intro">
+    <div>
+      <h2>See every stem of a song</h2>
+      <p>Each stem (vocals, drums, bass, piano, guitar, other) becomes its own particle field, driven by its own frequencies. Drop the files from Snapstems or any stem splitter, or start with a synthesized demo.</p>
+      <div class="row">
+        <button class="btn primary" id="demo">Play the demo</button>
+        <button class="btn" id="pick">Load stems</button>
+      </div>
+    </div>
+  </div>
+  <div id="player" hidden>
+    <div id="chips"></div>
+    <div class="transport">
+      <button class="btn" id="toggle">Pause</button>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position">
+      <span id="time">0:00 / 0:00</span>
+      <button class="btn" id="pick2">Load stems</button>
+    </div>
+  </div>
+  <div class="hint">Click a stem to mute it, Shift+click to solo. Keys 1 to 6, Space to pause.</div>
+  <input id="files" type="file" accept="audio/*" multiple hidden>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
