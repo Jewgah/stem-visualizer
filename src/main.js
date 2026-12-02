@@ -18,8 +18,10 @@ const KINDS = {
   other: { re: /other|instrumental|accomp|inst|music|mix/i, color: '#5ff0ff' },
 };
 const kindOf = (name, taken) => {
-  const hit = Object.keys(KINDS).find((k) => KINDS[k].re.test(name));
-  return hit ?? Object.keys(KINDS).reverse().find((k) => !taken.has(k)) ?? 'other';
+  // Demucs and Snapstems name the karaoke backing track "no_vocals": it is the instrumental, not a vocal.
+  const hit = /no[\s_-]?vocal/i.test(name) ? 'other' : Object.keys(KINDS).find((k) => KINDS[k].re.test(name));
+  if (hit && !taken.has(hit)) return hit;
+  return Object.keys(KINDS).reverse().find((k) => !taken.has(k)) ?? 'other'; // unknown or duplicate name: a free layer
 };
 
 const h = (n) => hash(instanceIndex.add(n));
